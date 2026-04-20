@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mina & Cristina | Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+
+<style>
+:root {
+    --gold: #caa46b;
+    --royal-gold: #f8d49d; 
+    --dark-gold: #9a6b2c;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #fdfcf9;
+    overflow-x: hidden;
+}
+
+section {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1.2s ease;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    opacity: 1;
+    transform: none;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; 
+    align-items: center;
+    position: relative;
+    background: url("https://raw.githubusercontent.com/ebrahimnasr2/sitee/main/Weeding.png") center/cover no-repeat fixed;
+    background-position: center 20%; 
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, 
+        rgba(0,0,0,0) 0%, 
+        rgba(0,0,0,0.3) 60%, 
+        rgba(0,0,0,0.7) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.hero-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(60px, 12vw, 110px);
+    color: var(--royal-gold);
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    margin-bottom: 10px;
+}
+
+/* 🔥 العداد الزجاجي الجديد (Glassmorphism Timer) */
+.countdown {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.box {
+    width: clamp(70px, 18vw, 90px);
+    height: clamp(80px, 20vw, 100px);
+    background: var(--glass-bg); /* خلفية شفافة */
+    backdrop-filter: blur(10px); /* تأثير التغبيش الزجاجي */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border); /* حدود زجاجية رفيعة */
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.box span {
+    font-size: clamp(24px, 5vw, 32px);
+    color: var(--royal-gold); /* أرقام ذهبية ملكية */
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+}
+
+.box small { 
+    font-size: 10px; 
+    text-transform: uppercase; 
+    color: rgba(255, 255, 255, 0.8); 
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* --- SCENE SECTION --- */
+.scene {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scene-vertical-text-wrap {
+    position: absolute;
+    top: 8%;
+    right: clamp(20px, 10vw, 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    z-index: 5;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(40px, 7vw, 65px);
+    color: var(--royal-gold);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 15px rgba(0,0,0,0.7);
+}
+
+.scene-vertical-text-wrap span { line-height: 1; margin-bottom: 10px; }
+
+/* باقي الأقسام */
+.details { padding: 100px 20px; text-align: center; }
+.details h2 { font-family: 'Great Vibes'; font-size: 60px; color: var(--gold); margin-bottom: 50px; }
+.cards { display: flex; justify-content: center; flex-wrap: wrap; gap: 25px; }
+.card { background: white; padding: 40px; border-radius: 20px; width: 300px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); border-bottom: 4px solid var(--gold); }
+
+.rsvp-container { max-width: 500px; margin: 0 auto 100px; background: white; padding: 50px; border-radius: 40px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.05); }
+input, select, textarea { width: 100%; padding: 15px; margin: 12px 0; border-radius: 12px; border: 1px solid #eee; }
+button { width: 100%; padding: 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, var(--gold), var(--dark-gold)); color: white; font-weight: bold; cursor: pointer; }
+
+.thank-box { text-align: center; padding: 120px 20px; }
+.thank-box h1 { font-family: 'Great Vibes'; font-size: clamp(60px, 8vw, 90px); color: var(--gold); }
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-name">Mina & Cristina</h1>
+        <p style="color: rgba(255,255,255,0.9); letter-spacing: 4px; text-transform: uppercase; font-size: 0.9rem;">The countdown to our forever</p>
+        
+        <div class="countdown">
+            <div class="box"><span id="d">00</span><small>Days</small></div>
+            <div class="box"><span id="h">00</span><small>Hrs</small></div>
+            <div class="box"><span id="m">00</span><small>Min</small></div>
+            <div class="box"><span id="s">00</span><small>Sec</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="scene">
+    <img src="https://raw.githubusercontent.com/ebrahimnasr2/sitee/main/heroo.png" alt="Wedding Image">
+    <div class="scene-vertical-text-wrap">
+        <span>Two</span>
+        <span>Hearts</span>
+        <span>One</span>
+        <span>Forever</span>
+    </div>
+</section>
+
+<section class="details">
+    <h2>Wedding Details</h2>
+    <div class="cards">
+        <div class="card"><h3>When</h3><p>Thursday, 30 April 2026</p></div>
+        <div class="card"><h3>Where</h3><p>The church of virgin Mary's</p></div>
+    </div>
+</section>
+
+<section class="rsvp">
+    <div class="rsvp-container">
+        <h2 style="font-family:'Great Vibes'; font-size: 45px; color: var(--gold);">RSVP</h2>
+        <input type="text" placeholder="Your Name">
+        <select><option>I'll be there ❤️</option><option>sorry i can't 💔</option> </select><textarea placeholder="Message for couple🥰.."></textarea>
+        <button type="button">SEND CONFIRMATION</button>
+    </div>
+</section>
+
+<section class="thank">
+    <div class="thank-box">
+        <h1>Thank You</h1>
+        <div style="font-family: 'Great Vibes'; font-size: 40px; color: var(--dark-gold); margin-top: 20px;">Mina & Cristina</div>
+    </div>
+</section>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray("section").forEach((section, i) => {
+        if (i === 0) return; 
+        gsap.to(section, {
+            opacity: 1, y: 0, duration: 1.2,
+            scrollTrigger: { trigger: section, start: "top 85%" }
+        });
+    });
+
+    const targetDate = new Date("April 30, 2026 16:00:00").getTime();
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const gap = targetDate - now;
+        if (gap <= 0) return;
+        const second = 1000, minute = second * 60, hour = minute * 60, day = hour * 24;
+        document.getElementById("d").innerText = String(Math.floor(gap / day)).padStart(2, '0');
+        document.getElementById("h").innerText = String(Math.floor((gap % day) / hour)).padStart(2, '0');
+        document.getElementById("m").innerText = String(Math.floor((gap % hour) / minute)).padStart(2, '0');
+        document.getElementById("s").innerText = String(Math.floor((gap % minute) / second)).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown(); 
+</script>
+
+</body>
+</html>
